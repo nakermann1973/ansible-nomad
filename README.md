@@ -644,8 +644,18 @@ in many Ansible versions, so this feature might not always work.
 
 ### `nomad_tls_enable`
 
-- Enable TLS
+- Enable TLS (sets the default for `nomad_tls_http` and `nomad_tls_rpc`)
 - Default value: false
+
+### `nomad_tls_http`
+
+- Enable TLS on Nomad's HTTP API endpoint
+- Default value: `{{ nomad_tls_enable | bool }}`
+
+### `nomad_tls_rpc`
+
+- Enable TLS on Nomad's RPC and Raft traffic
+- Default value: `{{ nomad_tls_enable | bool }}`
 
 ### `nomad_tls_copy_keys`: false
 

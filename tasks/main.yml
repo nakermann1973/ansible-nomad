@@ -93,7 +93,7 @@
 - name: Create TLS configuration
   ansible.builtin.include_tasks:
     file: tls.yml
-  when: nomad_tls_enable | bool
+  when: (nomad_tls_http | bool) or (nomad_tls_rpc | bool)
 
 - name: Server configuration
   ansible.builtin.template:

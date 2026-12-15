@@ -76,9 +76,10 @@
   ansible.builtin.template:
     src: base.hcl.j2
     dest: "{{ nomad_config_dir }}/base.hcl"
-    owner: root
-    group: root
-    mode: "0644"
+    owner: "{{ nomad_user }}"
+    group: "{{ nomad_group }}"
+    mode: "0600"
+  no_log: true
   notify:
     - Restart nomad
 
@@ -99,9 +100,10 @@
   ansible.builtin.template:
     src: server.hcl.j2
     dest: "{{ nomad_config_dir }}/server.hcl"
-    owner: root
-    group: root
-    mode: "0644"
+    owner: "{{ nomad_user }}"
+    group: "{{ nomad_group }}"
+    mode: "0600"
+  no_log: true
   when:
     - _nomad_node_server | bool
   notify:
